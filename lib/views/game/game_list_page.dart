@@ -1,0 +1,75 @@
+import 'package:collection/collection.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:aibaba_app/components/no_more/no_data_sliver_grid.dart';
+import 'package:aibaba_app/views/game/game_cell.dart';
+import 'package:aibaba_app/components/text_view.dart';
+import 'package:aibaba_app/utils/color.dart';
+import 'package:aibaba_app/utils/enum.dart';
+import 'package:short_video_mudle/short_video_mudle.dart';
+
+import '../../components/base_refresh/base_refresh_simple_widget.dart';
+import 'game_list_controller.dart';
+
+class GameListPage extends StatelessWidget {
+  final int index;
+  final int id;
+
+  GameListPage({
+    super.key,
+    required this.index,
+    required this.id,
+  });
+
+  late GameListController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    controller = Get.put(GameListController(index, id), tag: "$id");
+    return BaseRefreshSimpleWidget(
+      controller,
+      child: Obx(() {
+        return CustomScrollView(
+          slivers: [
+            /*SliverToBoxAdapter(
+              child: Row(
+                children: controller.tabs
+                    .mapIndexed((index, item) => _buildTop(item, index))
+                    .toList(),
+              ).marginSymmetric(vertical: 12.w),
+            ),*/
+            SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              sliver: NoDataSliverGrid.builder(
+                noData: controller.dataInited,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 5.w,
+                  childAspectRatio: 1.2, // 保持设计比例
+                ),
+                itemCount: controller.data.length,
+                itemBuilder: (BuildContext context, int index) {
+                  var model = controller.data[index];
+                  return GameCell(game: model);
+                },
+              ),
+            ),
+          ],
+        );
+      }),
+    );
+  }
+
+  Widget _buildTop(GameRuleType item, int index) {
+    return Obx(() {
+      return TextView(
+        fontSize: 14.w,
+        text: item.title,
+        fontWeight: FontWeight.w500,
+        color:
+            controller.currentTab.value == item ? COLOR.white : COLOR.white_60,
+      ).marginOnly(left: 16.w).onOpaqueTap(() => controller.updateType(index));
+    });
+  }
+}

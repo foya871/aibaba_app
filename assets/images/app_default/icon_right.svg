@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+    <defs>
+        <clipPath id="gpduag2ova">
+            <path data-name="矩形 424" transform="translate(561 986)" style="fill:#8e8e93" d="M0 0h20v20H0z"/>
+        </clipPath>
+    </defs>
+    <g style="clip-path:url(#gpduag2ova)">
+        <path d="M14.615 25.2a1.387 1.387 0 0 1-1.014-.421 1.425 1.425 0 0 1 0-2.027l7.555-7.552L13.6 7.643a1.425 1.425 0 0 1 0-2.027 1.444 1.444 0 0 1 2.027 0l9.563 9.563-9.563 9.563a1.415 1.415 0 0 1-1.012.458z" transform="translate(-9.184 -5.201)" style="fill:#8e8e93" data-name="蒙版组 1099"/>
+    </g>
+</svg>
